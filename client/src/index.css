@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -169,4 +170,9 @@
       radial-gradient(520px 200px at 80% 0%, hsl(var(--accent) / 0.16), transparent 60%),
       linear-gradient(to bottom, hsl(var(--background)), hsl(var(--background)));
   }
+}
+
+/* Fix for Leaflet marker icons in React */
+.leaflet-default-icon-path {
+  background-image: url(https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png);
 }

@@ -1,0 +1,35 @@
+Actúa como un Desarrollador Senior de Software Java. Quiero crear un prototipo funcional de una aplicación web llamada "EnergySaver ERP" para una competición.
+
+El objetivo de la app es que un usuario suba su factura de la luz y el sistema le recomiende automáticamente una tarifa más barata comparando precios reales del mercado.
+
+La aplicación debe estar construida en Java Spring Boot con Thymeleaf para el frontend y base de datos H2 en memoria para que funcione rápido en este entorno. Usa Bootstrap 5 para que la interfaz sea moderna, limpia y responsive.
+
+Estas son las características OBLIGATORIAS que debes implementar paso a paso:
+
+1. Módulo de Autenticación y Registro (Seguridad):
+   - Pantalla de Login (Usuario/Contraseña).
+   - Botón de "Acceder con Google" (Simulado visualmente o implementado si es posible).
+   - Formulario de Registro Estricto: Si el usuario se registra, es OBLIGATORIO que introduzca: Email, Contraseña, Teléfono Móvil y Dirección Completa. Sin estos datos no puede crear la cuenta.
+
+2. Dashboard Principal y OCR (Lectura de Facturas):
+   - Una vez logueado, el usuario ve un botón grande "Subir Factura de Luz (PDF/Imagen)".
+   - Implementa un servicio (OCRService) que simule la lectura de la factura. Al subir el archivo, el sistema debe extraer automáticamente dos datos: "Consumo Mensual (kWh)" y "Dirección del Suministro".
+   - (Nota: Si no puedes usar una API real de OCR aquí, crea un mock que al subir cualquier archivo devuelva 250kWh y una dirección de ejemplo para que la demo funcione).
+
+3. Módulo de Web Scraping (Obtención de precios):
+   - Implementa una clase "ScraperService" usando la librería Jsoup.
+   - Esta clase debe intentar conectarse a una web pública de precios de luz (como la web de la OMIE o similar) para obtener el precio del kWh actual.
+   - Si la conexión falla, debe tener un mecanismo de "fallback" que use un precio medio almacenado en base de datos.
+
+4. Motor de Comparación y Marketplace:
+   - Crea una base de datos con 3 empresas ficticias (Empresa A, B, C) con diferentes tarifas.
+   - Algoritmo: (Consumo extraído del OCR) * (Precio Scrapeado vs Precio Base de Datos).
+   - Muestra una gráfica de barras (usando Chart.js) comparando lo que paga el usuario vs lo que pagaría con la oferta más barata.
+   - Muestra el ahorro total en euros bien grande y en verde.
+
+5. Geolocalización (Mapas):
+   - Una vez elegida la oferta, muestra una vista con un mapa (usando Leaflet.js y OpenStreetMap).
+   - Debe marcar la ubicación del usuario (sacada de la factura) y la oficina más cercana de la compañía eléctrica.
+   - Muestra una estimación de distancia en texto.
+
+Por favor, genera la estructura del proyecto, las dependencias de Maven (pom.xml incluyendo Jsoup y Spring Web), los controladores, modelos y las vistas HTML necesarias. El diseño debe ser profesional, enfocado a empresas (estilo ERP).
